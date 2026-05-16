@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nail Studio — Анна Петрова</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+    :root {
+      --blush:    #F5E6E0;
+      --rose:     #E8C5B8;
+      --mauve:    #C4987F;
+      --deep:     #8B5E52;
+      --cream:    #FDF8F5;
+      --text:     #3D2B25;
+      --muted:    #9E7B72;
+      --white:    #FFFFFF;
+      --shadow:   0 8px 40px rgba(139,94,82,.12);
+      --radius:   20px;
+    }
+ 
+    html { scroll-behavior: smooth; }
+ 
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+ 
+    /* ─── NOISE TEXTURE ─── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.03'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 0;
+    }
+ 
+    /* ─── NAV ─── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 5vw;
+      background: rgba(253,248,245,.88);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(196,152,127,.18);
+    }
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem; font-weight: 600; letter-spacing: .04em;
+      color: var(--deep);
+      text-decoration: none;
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-size: .85rem; font-weight: 500; letter-spacing: .06em; text-transform: uppercase;
+      color: var(--muted); text-decoration: none;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--deep); }
+    @media(max-width:600px){ .nav-links { display: none; } }
+ 
+    /* ─── HERO ─── */
+    .hero {
+      min-height: 100dvh;
+      display: grid; place-items: center;
+      padding: 7rem 5vw 4rem;
+      position: relative;
+      background:
+        radial-gradient(ellipse 70% 55% at 80% 20%, rgba(232,197,184,.55) 0%, transparent 65%),
+        radial-gradient(ellipse 50% 45% at 10% 80%, rgba(196,152,127,.25) 0%, transparent 60%),
+        var(--cream);
+    }
+ 
+    /* Decorative circles */
+    .hero::after {
+      content: '';
+      position: absolute; top: 8%; right: 6%;
+      width: clamp(160px, 22vw, 320px); height: clamp(160px, 22vw, 320px);
+      border-radius: 50%;
+      border: 1px solid rgba(196,152,127,.3);
+      animation: spin 28s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+ 
+    .hero-inner {
+      text-align: center;
+      max-width: 680px;
+      animation: fadeUp .9s cubic-bezier(.16,1,.3,1) both;
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(28px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+ 
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: .45rem;
+      background: var(--rose); border-radius: 999px;
+      padding: .35rem 1rem; font-size: .78rem; font-weight: 500;
+      color: var(--deep); letter-spacing: .06em; text-transform: uppercase;
+      margin-bottom: 1.8rem;
+      animation: fadeUp .9s .15s cubic-bezier(.16,1,.3,1) both;
+    }
+ 
+    h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 300; line-height: 1.08; letter-spacing: -.01em;
+      color: var(--deep);
+      margin-bottom: 1.2rem;
+      animation: fadeUp .9s .25s cubic-bezier(.16,1,.3,1) both;
+    }
+    h1 em { font-style: italic; color: var(--mauve); }
+ 
+    .hero-sub {
+      font-size: 1.05rem; color: var(--muted); max-width: 440px; margin: 0 auto 2.4rem;
+      animation: fadeUp .9s .35s cubic-bezier(.16,1,.3,1) both;
+    }
+ 
+    .btn {
+      display: inline-flex; align-items: center; gap: .6rem;
+      background: var(--deep); color: var(--white);
+      padding: .9rem 2.2rem; border-radius: 999px;
+      font-size: .95rem; font-weight: 500; letter-spacing: .02em;
+      text-decoration: none; border: none; cursor: pointer;
+      transition: background .25s, transform .2s, box-shadow .25s;
+      box-shadow: 0 6px 24px rgba(139,94,82,.3);
+    }
+    .btn:hover { background: var(--mauve); transform: translateY(-2px); box-shadow: 0 10px 32px rgba(139,94,82,.35); }
+    .btn-ghost {
+      background: transparent; color: var(--deep);
+      border: 1.5px solid var(--mauve); box-shadow: none;
+    }
+    .btn-ghost:hover { background: var(--blush); }
+ 
+    .hero-ctas {
+      display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+      animation: fadeUp .9s .45s cubic-bezier(.16,1,.3,1) both;
+    }
+ 
+    /* ─── STATS ─── */
+    .stats {
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 1.5rem 3rem;
+      padding: 2.5rem 5vw 3.5rem;
+      border-top: 1px solid rgba(196,152,127,.2);
+    }
+    .stat { text-align: center; }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.6rem; font-weight: 600; color: var(--deep); line-height: 1;
+    }
+    .stat-label { font-size: .8rem; color: var(--muted); letter-spacing: .05em; text-transform: uppercase; margin-top: .2rem; }
+ 
+    /* ─── SECTION HELPERS ─── */
+    section { padding: 5rem 5vw; position: relative; }
+    .section-tag {
+      display: inline-flex; align-items: center; gap: .4rem;
+      font-size: .75rem; font-weight: 500; text-transform: uppercase; letter-spacing: .1em;
+      color: var(--mauve); margin-bottom: .8rem;
+    }
+    .section-tag::before {
+      content: ''; width: 22px; height: 1.5px; background: var(--mauve);
+    }
+    h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 300; color: var(--deep); line-height: 1.15;
+      margin-bottom: 1rem;
+    }
+    h2 em { font-style: italic; color: var(--mauve); }
+    .section-lead { color: var(--muted); max-width: 500px; margin-bottom: 3rem; font-size: 1rem; }
+ 
+    /* ─── SERVICES ─── */
+    .services { background: var(--blush); }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+      gap: 1.2rem;
+    }
+    .service-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 1.8rem;
+      box-shadow: var(--shadow);
+      display: flex; flex-direction: column; gap: .5rem;
+      transition: transform .25s, box-shadow .25s;
+      position: relative; overflow: hidden;
+    }
+    .service-card::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--rose), var(--mauve));
+    }
+    .service-card:hover { transform: translateY(-5px); box-shadow: 0 16px 50px rgba(139,94,82,.18); }
+    .service-icon {
+      width: 44px; height: 44px;
+      background: var(--blush); border-radius: 12px;
+      display: grid; place-items: center;
+      font-size: 1.3rem; margin-bottom: .4rem;
+    }
+    .service-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem; font-weight: 600; color: var(--deep);
+    }
+    .service-desc { font-size: .88rem; color: var(--muted); line-height: 1.5; flex: 1; }
+    .service-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem; font-weight: 600;
+      color: var(--mauve); margin-top: .6rem;
+    }
+    .service-duration {
+      font-size: .78rem; color: var(--muted); letter-spacing: .04em;
+    }
+ 
+    /* ─── ABOUT ─── */
+    .about-inner {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+    }
+    @media(max-width:750px){ .about-inner { grid-template-columns: 1fr; } }
+ 
+    .about-photo-wrap {
+      position: relative; border-radius: 30px; overflow: hidden;
+      aspect-ratio: 4/5; background: var(--rose);
+      box-shadow: var(--shadow);
+    }
+    .about-photo-wrap::after {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(160deg, transparent 50%, rgba(139,94,82,.15));
+    }
+    .about-placeholder {
+      width: 100%; height: 100%;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 1rem; color: var(--mauve); font-size: .85rem;
+    }
+    .about-placeholder svg { width: 64px; opacity: .5; }
+ 
+    .about-badges { display: flex; flex-wrap: wrap; gap: .6rem; margin-bottom: 1.8rem; }
+    .badge {
+      background: var(--blush); color: var(--deep);
+      padding: .3rem .9rem; border-radius: 999px;
+      font-size: .8rem; font-weight: 500;
+    }
+    .about-text { color: var(--muted); margin-bottom: 1.6rem; }
+ 
+    /* ─── PROCESS ─── */
+    .process { background: var(--blush); }
+    .steps {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1.5rem;
+      counter-reset: step;
+    }
+    .step {
+      background: var(--white); border-radius: var(--radius); padding: 2rem 1.6rem;
+      box-shadow: var(--shadow); position: relative;
+      counter-increment: step;
+    }
+    .step::before {
+      content: counter(step, decimal-leading-zero);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 3rem; font-weight: 600; color: rgba(196,152,127,.18);
+      position: absolute; top: 1rem; right: 1.2rem; line-height: 1;
+    }
+    .step-icon { font-size: 1.8rem; margin-bottom: .9rem; }
+    .step h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem; font-weight: 600; color: var(--deep); margin-bottom: .4rem;
+    }
+    .step p { font-size: .88rem; color: var(--muted); line-height: 1.5; }
+ 
+    /* ─── BOOKING FORM ─── */
+    .booking { background: var(--deep); }
+    .booking .section-tag { color: var(--rose); }
+    .booking .section-tag::before { background: var(--rose); }
+    .booking h2 { color: var(--white); }
+    .booking .section-lead { color: rgba(253,248,245,.65); }
+ 
+    .form-wrap {
+      max-width: 520px;
+      background: var(--white);
+      border-radius: calc(var(--radius) * 1.5);
+      padding: clamp(1.8rem, 5vw, 3rem);
+      box-shadow: 0 20px 70px rgba(0,0,0,.2);
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    @media(max-width:480px){ .form-row { grid-template-columns: 1fr; } }
+ 
+    .field { display: flex; flex-direction: column; gap: .4rem; margin-bottom: 1rem; }
+    label { font-size: .8rem; font-weight: 500; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; }
+    input, select, textarea {
+      border: 1.5px solid rgba(196,152,127,.3);
+      border-radius: 10px; padding: .75rem 1rem;
+      font-family: 'DM Sans', sans-serif; font-size: .95rem; color: var(--text);
+      background: var(--cream); outline: none;
+      transition: border-color .2s, box-shadow .2s;
+      width: 100%;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--mauve);
+      box-shadow: 0 0 0 3px rgba(196,152,127,.18);
+    }
+    textarea { resize: vertical; min-height: 90px; }
+ 
+    .form-note { font-size: .8rem; color: var(--muted); margin-top: .3rem; }
+ 
+    .form-submit { width: 100%; justify-content: center; margin-top: .5rem; font-size: 1rem; padding: 1rem; }
+ 
+    .success-msg {
+      display: none;
+      text-align: center; padding: 2rem 1rem;
+      color: var(--deep);
+    }
+    .success-msg .check { font-size: 3rem; margin-bottom: .8rem; }
+    .success-msg h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; margin-bottom: .4rem; }
+    .success-msg p { color: var(--muted); font-size: .9rem; }
+ 
+    .booking-inner {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: start;
+    }
+    @media(max-width:850px){ .booking-inner { grid-template-columns: 1fr; } }
+ 
+    .booking-info { color: rgba(253,248,245,.8); }
+    .info-item {
+      display: flex; align-items: flex-start; gap: 1rem; margin-bottom: 1.6rem;
+    }
+    .info-icon {
+      width: 44px; height: 44px; min-width: 44px;
+      background: rgba(255,255,255,.1); border-radius: 12px;
+      display: grid; place-items: center; font-size: 1.2rem;
+    }
+    .info-label { font-size: .78rem; text-transform: uppercase; letter-spacing: .06em; color: rgba(253,248,245,.5); margin-bottom: .2rem; }
+    .info-value { font-size: .95rem; color: var(--white); }
+ 
+    /* ─── FOOTER ─── */
+    footer {
+      text-align: center; padding: 2.5rem 5vw;
+      border-top: 1px solid rgba(196,152,127,.2);
+      font-size: .83rem; color: var(--muted);
+    }
+    footer a { color: var(--mauve); text-decoration: none; }
+ 
+    /* ─── SCROLL REVEAL ─── */
+    .reveal {
+      opacity: 0; transform: translateY(22px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+ 
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">✦ Nail Studio</a>
+  <ul class="nav-links">
+    <li><a href="#services">Услуги</a></li>
+    <li><a href="#about">Обо мне</a></li>
+    <li><a href="#booking">Запись</a></li>
+  </ul>
+</nav>
+ 
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge">✦ Мастер маникюра &amp; педикюра</div>
+    <h1>Красота<br>в каждой<br><em>детали</em></h1>
+    <p class="hero-sub">Ухожанные ногти — это не роскошь, а привычка. Приходите за идеальным маникюром в уютной атмосфере.</p>
+    <div class="hero-ctas">
+      <a href="#booking" class="btn">Записаться онлайн</a>
+      <a href="#services" class="btn btn-ghost">Посмотреть услуги</a>
+    </div>
+  </div>
+</section>
+ 
+<!-- STATS -->
+<div class="stats reveal">
+  <div class="stat"><div class="stat-num">5+</div><div class="stat-label">Лет опыта</div></div>
+  <div class="stat"><div class="stat-num">800+</div><div class="stat-label">Довольных клиентов</div></div>
+  <div class="stat"><div class="stat-num">50+</div><div class="stat-label">Оттенков лаков</div></div>
+  <div class="stat"><div class="stat-num">4.9 ★</div><div class="stat-label">Средняя оценка</div></div>
+</div>
+ 
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="section-tag">Прайс</div>
+  <h2>Услуги &amp; <em>цены</em></h2>
+  <p class="section-lead">Все процедуры выполняются стерильными инструментами с использованием профессиональной косметики.</p>
+ 
+  <div class="services-grid reveal">
+ 
+    <div class="service-card">
+      <div class="service-icon">💅</div>
+      <div class="service-name">Классический маникюр</div>
+      <div class="service-desc">Обработка кутикулы, придание формы, покрытие однотонным лаком на выбор.</div>
+      <div class="service-price">от 1 200 ₽</div>
+      <div class="service-duration">⏱ 60 минут</div>
+    </div>
+ 
+    <div class="service-card">
+      <div class="service-icon">🌸</div>
+      <div class="service-name">Аппаратный маникюр</div>
+      <div class="service-desc">Безопасная обработка фрезой — идеально для чувствительной кожи и проблемной кутикулы.</div>
+      <div class="service-price">от 1 500 ₽</div>
+      <div class="service-duration">⏱ 75 минут</div>
+    </div>
+ 
+    <div class="service-card">
+      <div class="service-icon">✨</div>
+      <div class="service-name">Гель-лак</div>
+      <div class="service-desc">Стойкое покрытие до 3–4 недель. Более 50 оттенков, кошачий глаз, хромовые пигменты.</div>
+      <div class="service-price">от 2 000 ₽</div>
+      <div class="service-duration">⏱ 90 минут</div>
+    </div>
+ 
+    <div class="service-card">
+      <div class="service-icon">💎</div>
+      <div class="service-name">Наращивание ногтей</div>
+      <div class="service-desc">Полигель или акрил. Натуральный вид, прочность и любая длина на ваш выбор.</div>
+      <div class="service-price">от 3 500 ₽</div>
+      <div class="service-duration">⏱ 2–2.5 часа</div>
+    </div>
+ 
+    <div class="service-card">
+      <div class="service-icon">🎨</div>
+      <div class="service-name">Дизайн ногтей</div>
+      <div class="service-desc">Градиент, стемпинг, стразы, фольга, роспись — любые идеи воплощу с удовольствием.</div>
+      <div class="service-price">от 200 ₽/ноготь</div>
+      <div class="service-duration">⏱ по сложности</div>
+    </div>
+ 
+    <div class="service-card">
+      <div class="service-icon">🦶</div>
+      <div class="service-name">Педикюр</div>
+      <div class="service-desc">Аппаратный педикюр с SPA-ванночкой, удалением натоптышей и покрытием лаком.</div>
+      <div class="service-price">от 2 500 ₽</div>
+      <div class="service-duration">⏱ 90 минут</div>
+    </div>
+ 
+  </div>
+</section>
+ 
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-inner">
+    <div class="about-photo-wrap reveal">
+      <div class="about-placeholder">
+        <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="40" cy="28" r="16" stroke="#C4987F" stroke-width="1.5"/>
+          <path d="M12 68c0-15.464 12.536-28 28-28s28 12.536 28 28" stroke="#C4987F" stroke-width="1.5" stroke-linecap="round"/>
+        </svg>
+        <span>Ваше фото здесь</span>
+      </div>
+    </div>
+    <div class="reveal">
+      <div class="section-tag">Обо мне</div>
+      <h2>Анна<br><em>Петрова</em></h2>
+      <div class="about-badges">
+        <span class="badge">🎓 Сертифицированный мастер</span>
+        <span class="badge">🏅 Призёр NailFest 2023</span>
+        <span class="badge">🌿 Eco-friendly косметика</span>
+      </div>
+      <p class="about-text">Я мастер маникюра с опытом более 5 лет. Специализируюсь на аппаратном маникюре и художественном дизайне ногтей. Работаю только с профессиональными материалами и соблюдаю все стандарты стерилизации.</p>
+      <p class="about-text">Каждый клиент для меня особенный — я подбираю форму и цвет под ваш образ жизни и вкус. Жду вас в своей уютной студии!</p>
+      <a href="#booking" class="btn">Записаться ко мне</a>
+    </div>
+  </div>
+</section>
+ 
+<!-- PROCESS -->
+<section class="process">
+  <div class="section-tag">Как это работает</div>
+  <h2>Всего <em>4 шага</em></h2>
+  <p class="section-lead">Запись простая и быстрая — без очередей и лишних звонков.</p>
+  <div class="steps reveal">
+    <div class="step">
+      <div class="step-icon">📋</div>
+      <h3>Оставьте заявку</h3>
+      <p>Заполните форму ниже — имя и телефон. Займёт 30 секунд.</p>
+    </div>
+    <div class="step">
+      <div class="step-icon">📞</div>
+      <h3>Я перезвоню</h3>
+      <p>Свяжусь с вами в течение часа и подберём удобное время.</p>
+    </div>
+    <div class="step">
+      <div class="step-icon">🌸</div>
+      <h3>Приходите</h3>
+      <p>Уютная студия, чай/кофе, приятная атмосфера — всё для вашего комфорта.</p>
+    </div>
+    <div class="step">
+      <div class="step-icon">💅</div>
+      <h3>Наслаждайтесь</h3>
+      <p>Уходите с красивыми ногтями и желанием вернуться снова!</p>
+    </div>
+  </div>
+</section>
+ 
+<!-- BOOKING -->
+<section class="booking" id="booking">
+  <div class="booking-inner">
+    <div class="booking-info reveal">
+      <div class="section-tag">Запись</div>
+      <h2>Запишитесь<br>прямо <em>сейчас</em></h2>
+      <p class="section-lead">Оставьте заявку, и я свяжусь с вами для подтверждения времени.</p>
+ 
+      <div class="info-item">
+        <div class="info-icon">📍</div>
+        <div>
+          <div class="info-label">Адрес</div>
+          <div class="info-value">ул. Примерная, 12, студия 3<br>Москва</div>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">🕐</div>
+        <div>
+          <div class="info-label">Часы работы</div>
+          <div class="info-value">Пн–Сб: 10:00 – 20:00<br>Вс: по договорённости</div>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">📱</div>
+        <div>
+          <div class="info-label">Телефон / WhatsApp</div>
+          <div class="info-value">+7 (999) 000-00-00</div>
+        </div>
+      </div>
+      <div class="info-item">
+        <div class="info-icon">📸</div>
+        <div>
+          <div class="info-label">Instagram</div>
+          <div class="info-value">@nail_anna_studio</div>
+        </div>
+      </div>
+    </div>
+ 
+    <div class="form-wrap reveal">
+      <!-- ✏️ ЗАМЕНИТЕ action на ваш Formspree endpoint, например:
+           action="https://formspree.io/f/xabc1234" -->
+      <form id="bookingForm" action="https://formspree.io/f/maqkwqap" method="POST">
+        <div class="form-row">
+          <div class="field">
+            <label for="name">Ваше имя *</label>
+            <input type="text" id="name" name="name" placeholder="Анна" required />
+          </div>
+          <div class="field">
+            <label for="phone">Телефон *</label>
+            <input type="tel" id="phone" name="phone" placeholder="+7 (___) ___-__-__" required />
+          </div>
+        </div>
+        <div class="field">
+          <label for="service">Интересующая услуга</label>
+          <select id="service" name="service">
+            <option value="">— выберите —</option>
+            <option>Классический маникюр</option>
+            <option>Аппаратный маникюр</option>
+            <option>Гель-лак</option>
+            <option>Наращивание ногтей</option>
+            <option>Дизайн ногтей</option>
+            <option>Педикюр</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="comment">Комментарий</label>
+          <textarea id="comment" name="comment" placeholder="Пожелания, удобное время…"></textarea>
+        </div>
+        <p class="form-note">* Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p>
+        <button type="submit" class="btn form-submit">Отправить заявку ✦</button>
+      </form>
+ 
+      <div class="success-msg" id="successMsg">
+        <div class="check">🌸</div>
+        <h3>Заявка отправлена!</h3>
+        <p>Спасибо! Я свяжусь с вами в ближайшее время для подтверждения записи.</p>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Nail Studio · Анна Петрова &nbsp;|&nbsp; <a href="tel:+79990000000">+7 (999) 000-00-00</a> &nbsp;|&nbsp; <a href="#">Instagram</a></p>
+</footer>
+ 
+<script>
+  /* ─── Scroll reveal ─── */
+  const observer = new IntersectionObserver(
+    entries => entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); }),
+    { threshold: 0.12 }
+  );
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+ 
+  /* ─── Phone mask ─── */
+  const phoneInput = document.getElementById('phone');
+  phoneInput.addEventListener('input', function(){
+    let v = this.value.replace(/\D/g,'');
+    if(v.startsWith('8')) v = '7' + v.slice(1);
+    if(v.startsWith('7')){
+      let m = v.match(/^(\d{1})(\d{0,3})(\d{0,3})(\d{0,2})(\d{0,2})$/);
+      if(m) this.value = '+' + m[1] + (m[2] ? ' ('+m[2] : '') + (m[3] ? ') '+m[3] : '') + (m[4] ? '-'+m[4] : '') + (m[5] ? '-'+m[5] : '');
+    } else {
+      this.value = v ? '+' + v : '';
+    }
+  });
+ 
+  /* ─── Form submit (Formspree AJAX) ─── */
+  const form = document.getElementById('bookingForm');
+  form.addEventListener('submit', async function(e){
+    e.preventDefault();
+    const btn = form.querySelector('button[type=submit]');
+    btn.textContent = 'Отправляем…'; btn.disabled = true;
+    try {
+      const res = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      });
+      if(res.ok){
+        form.style.display = 'none';
+        document.getElementById('successMsg').style.display = 'block';
+      } else {
+        btn.textContent = 'Ошибка — попробуйте ещё раз'; btn.disabled = false;
+      }
+    } catch {
+      btn.textContent = 'Ошибка сети'; btn.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>
